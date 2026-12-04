@@ -1,8 +1,17 @@
-require('dotenv').config();
+const { env } = require('./config/env');
+const connectDB = require('./config/db');
 const app = require('./app');
 
-const PORT = process.env.PORT || 5000;
+async function startServer() {
+  try {
+    await connectDB();
+    app.listen(env.port, () => {
+      console.log(`CampusPulse API listening on port ${env.port}`);
+    });
+  } catch (err) {
+    console.error('Failed to start server:', err.message);
+    process.exit(1);
+  }
+}
 
-app.listen(PORT, () => {
-  console.log(`CampusPulse API listening on port ${PORT}`);
-});
+startServer();
